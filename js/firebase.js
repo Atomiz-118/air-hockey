@@ -54,12 +54,16 @@ export {
 };
 
 // Sign in anonymously
-export const authReady = signInAnonymously(auth)
-  .then((result) => {
-    console.log("Firebase authenticated:", result.user.uid);
+
+
+// Authentication helper
+export async function authenticate() {
+  try {
+    const result = await signInAnonymously(auth);
+    console.log("Authenticated:", result.user.uid);
     return result.user;
-  })
-  .catch((error) => {
-    console.error("Firebase authentication failed:", error);
+  } catch (error) {
+    console.error("Authentication error:", error);
     throw error;
-  });
+  }
+}
