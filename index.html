@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#070b16"><title>NEON RINK — Air Hockey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/game.css"><link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar"><a class="brand" href="./"><span class="brand-mark">N</span><span>NEON<span class="brand-dim"> RINK</span></span></a><div class="top-status"><span class="status-dot" id="connectionDot"></span><span id="connectionText">OFFLINE</span></div></header>
+    <section id="lobby" class="lobby">
+      <div class="hero-copy"><div class="eyebrow"><span></span> REAL-TIME ARCADE</div><h1>OWN THE<br><em>RINK.</em></h1><p>Fast hands. Sharp angles. First to seven takes it.</p>
+        <div class="lobby-actions">
+          <button class="btn btn-primary" id="quickMatchBtn">QUICK MATCH <span>↗</span></button>
+          <button class="btn btn-secondary" id="createRoomBtn">CREATE PRIVATE ROOM</button>
+          <div class="join-row"><input id="roomCodeInput" maxlength="6" placeholder="ENTER ROOM CODE" autocomplete="off"><button class="btn btn-outline" id="joinRoomBtn">JOIN</button></div>
+          <button class="text-btn" id="practiceBtn">PRACTICE VS AI <span>→</span></button>
+        </div>
+        <p class="hint" id="lobbyMessage">Sign in anonymously to play online.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="mini-table"><div class="mini-mid"></div><div class="mini-goal"></div><div class="mini-paddle paddle-blue"></div><div class="mini-paddle paddle-red"></div><div class="mini-puck"></div></div><div class="art-label">01 / 02 PLAYERS</div></div>
+    </section>
+    <section id="waiting" class="waiting hidden"><div class="loader-ring"></div><div class="eyebrow">PRIVATE MATCH</div><h2 id="waitingTitle">WAITING FOR OPPONENT</h2><p>Share this room code with a friend</p><div class="room-code"><strong id="displayRoomCode">------</strong><button id="copyCodeBtn" aria-label="Copy room code">COPY</button></div><div class="waiting-meta"><span class="pulse-dot"></span><span id="waitingStatus">Room open · 1 / 2 players</span></div><button class="text-btn" id="cancelWaitBtn">← BACK TO LOBBY</button></section>
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="game-toolbar"><div><div class="eyebrow">LIVE MATCH</div><div class="room-label" id="gameRoomLabel">ROOM ————</div></div><div class="scoreboard"><div class="score-side blue-side"><span class="player-name" id="blueName">YOU</span><strong id="blueScore">0</strong></div><div class="score-divider">:</div><div class="score-side red-side"><strong id="redScore">0</strong><span class="player-name" id="redName">OPPONENT</span></div></div><button class="icon-btn" id="leaveGameBtn" title="Leave match">✕</button></div>
+      <div class="table-wrap"><canvas id="gameCanvas" aria-label="Air hockey table"></canvas><div class="countdown hidden" id="countdown"></div><div class="game-toast hidden" id="gameToast"></div></div>
+      <div class="game-footer"><span><i class="key-hint">DRAG</i> MOVE YOUR PADDLE</span><span id="matchStatus">CONNECTING…</span><span>FIRST TO <b>7</b></span></div>
+    </section>
+    <section id="resultModal" class="modal hidden"><div class="modal-card"><div class="eyebrow">MATCH COMPLETE</div><h2 id="resultTitle">VICTORY</h2><p id="resultSubtitle">Final score</p><div class="modal-actions"><button class="btn btn-primary" id="rematchBtn">PLAY AGAIN</button><button class="btn btn-secondary" id="lobbyBtn">BACK TO LOBBY</button></div></div></section>
+    <footer><span>NEON RINK <span class="brand-dim">/ ONLINE AIR HOCKEY</span></span><span>BUILT FOR THE NEXT ROUND</span></footer>
+  </main>
+  <script type="module" src="./js/app.js"></script>
+</body></html>
