@@ -32,6 +32,13 @@ const firebaseConfig = {
   measurementId: "G-QJK7ZMFXRB"
 };
 
+export const configured = Boolean(
+  firebaseConfig.apiKey &&
+  firebaseConfig.databaseURL &&
+  firebaseConfig.projectId &&
+  firebaseConfig.appId
+);
+
 const app = initializeApp(firebaseConfig);
 
 export const db = getDatabase(app);
